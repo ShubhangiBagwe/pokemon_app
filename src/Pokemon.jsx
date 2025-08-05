@@ -6,6 +6,8 @@ const Pokemon = () => {
     const [pokemon, setPokemon] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
+    const [search, setSearch] = useState("")
+
     const API = "https://pokeapi.co/api/v2/pokemon"
 
     console.log(pokemon, "pokemandsaa")
@@ -13,10 +15,8 @@ const Pokemon = () => {
         try {
             const res = await fetch(API)
             const data = await res.json(res)
-            // console.log(data, "data")
 
             const detailedPokemonData = data.results.map(async (currPokemon) => {
-                // console.log(currPokemon.url,"urls")
                 const res = await fetch(currPokemon.url)
                 const data = await res.json(res)
                 return data
@@ -35,6 +35,12 @@ const Pokemon = () => {
     useEffect(() => {
         fetchPokemon()
     }, [])
+
+
+
+    const searchData = pokemon.filter((curPokemon) =>
+        curPokemon.name.toLowerCase().includes(search.toLowerCase())
+    );
 
     if (loading) {
         return (
@@ -55,9 +61,24 @@ const Pokemon = () => {
                 <header>
                     <h1>🔥 Pokemon Collection App</h1>
                 </header>
-                <div >
+                <div className='collections'>
+                    <input
+                        type='text'
+                        placeholder=' 🔍 Discover pokemon'
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                     <button
+                        className='pokemon-collection'
+                        type='text'
+                        placeholder='My Collection'
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    > 📚 My Collection (3)</button>
+                </div>
+                <div className='cards-section'>
                     <ul className='cards'>
-                        {pokemon.map((currPokemon) => {
+                        {searchData.map((currPokemon) => {
                             return <PokemonCards key={currPokemon.id} pokemonData={currPokemon} />
                         })
                         }

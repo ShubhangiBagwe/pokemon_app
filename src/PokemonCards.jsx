@@ -10,10 +10,12 @@ const PokemonCards = ({ pokemonData }) => {
         />
       </figure>
 
+      <div className="my-collection">
+
+      </div>
       <h1 className="pokemon-name">{pokemonData.name}</h1>
       <div className="pokemon-highlight">
         <p>
-          {" "}
           {pokemonData.types.map((curType, index) => {
             const typeName = curType.type.name;
             const colorMap = {
@@ -34,7 +36,6 @@ const PokemonCards = ({ pokemonData }) => {
             return (
               <span key={index} style={{ background: colorMap[typeName] || "black" }}>
                 {typeName}
-                {index < pokemonData.types.length - 1 ? ", " : ""}
               </span>
             );
           })}
@@ -52,7 +53,7 @@ const PokemonCards = ({ pokemonData }) => {
           <span>Attack</span>
         </div>
         <div className="pokemon-info">
-          <p>{pokemonData.stats[1].base_stat}</p>
+          <p>{pokemonData.stats[2].base_stat}</p>
           <span> Defense </span>
         </div>
       </div>
